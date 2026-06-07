@@ -1,0 +1,35 @@
+resources:
+  jobs:
+    fhir_pipeline:
+
+      name: FHIR Lakehouse Pipeline
+
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+
+        - name: schema
+          default: ${var.schema}
+
+      tasks:
+        - task_key: run_pipeline
+
+          python_wheel_task:
+            package_name: fhir_lakehouse
+            entry_point: main
+
+            parameters:
+              - "--catalog"
+              - "${var.catalog}"
+
+              - "--schema"
+              - "${var.schema}"
+
+          environment_key: default
+
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "4"
+            dependencies:
+              - ../dist/*.whl
